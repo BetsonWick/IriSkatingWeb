@@ -616,6 +616,31 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
   -webkit-backdrop-filter: blur(10px);
 }
 
+/* маркированные списки в карточках benefits */
+.benefit-note { margin-top: 10px; }
+
+.benefit-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.benefit-list li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--txt);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+.benefit-list li::before {
+  content: "•";
+  position: absolute;
+  left: 2px;
+  color: var(--accent-2);
+}
+
 .ts-badge {
   display: inline-flex;
   align-items: center;

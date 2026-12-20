@@ -135,7 +135,7 @@
   }
 
   function goTo(i) {
-    if (i === index) { applyActive(); schedule(); return; }
+    if (isFs()) exitFs(); // смена слайда закрывает фулскрин
     index = (i + slides.length) % slides.length;
     applyActive();
     schedule();
@@ -143,6 +143,35 @@
 
   function next() { goTo((index + 1) % slides.length); }
   function prev() { goTo((index - 1 + slides.length) % slides.length); }
+
+  /* ---------- fullscreen ---------- */
+
+  function isFs() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+
+  function exitFs() {
+    const fn = document.exitFullscreen || document.webkitExitFullscreen;
+    if (fn) fn.call(document);
+  }
+
+  function openFullscreen() {
+    const slide = slides[index];
+    const video = slide && slide.video;
+    if (!video || video.style.display === "none") return;
+    if (video.paused) playVideo(slide);
+    // iPhone: element fullscreen не поддерживается — нативный плеер
+    if (typeof video.webkitEnterFullscreen === "function") {
+      video.webkitEnterFullscreen();
+      return;
+    }
+    video.controls = true; // в фулскрине нужны пауза/громкость
+    const req = video.requestFullscreen || video.webkitRequestFullscreen;
+    if (req) {
+      const p = req.call(video);
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    }
+  }
 
   function schedule() {
     clearTimeout(timer);
@@ -183,6 +212,28 @@
     const nextBtn = art.querySelector(".hs-next");
     if (prevBtn) prevBtn.addEventListener("click", prev);
     if (nextBtn) nextBtn.addEventListener("click", next);
+
+    const fsBtn = document.createElement("button");
+    fsBtn.type = "button";
+    fsBtn.className = "hs-arrow hs-fs";
+    fsBtn.setAttribute("aria-label", "Open video fullscreen");
+    fsBtn.innerHTML = '<svg class="icon"><use href="#i-expand"/></svg>';
+    fsBtn.addEventListener("click", openFullscreen);
+    art.appendChild(fsBtn);
+
+    // в фулскрине автолистание стоит, у активного видео есть нативные контролы
+    const onFsChange = () => {
+      const slide = slides[index];
+      if (isFs()) {
+        clearTimeout(timer);
+        if (slide && slide.video) slide.video.controls = true;
+      } else {
+        if (slide && slide.video) slide.video.controls = false;
+        schedule();
+      }
+    };
+    document.addEventListener("fullscreenchange", onFsChange);
+    document.addEventListener("webkitfullscreenchange", onFsChange);
 
     art.addEventListener("mouseenter", () => {
       hovered = true;

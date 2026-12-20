@@ -23,6 +23,10 @@
     { type: "video", src: "assets/media/training-2.mp4" },
     { type: "video", src: "assets/media/training-3.mp4" },
     { type: "video", src: "assets/media/training-6.mp4" },
+    { type: "video", src: "assets/media/tr1.mp4" },
+    { type: "video", src: "assets/media/tr2.mp4" },
+    { type: "video", src: "assets/media/tr3.mp4" },
+    { type: "video", src: "assets/media/tr4.mp4" },
   ];
 
   const IMAGE_DELAY = 5000; // ms per photo

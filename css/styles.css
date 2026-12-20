@@ -447,13 +447,16 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
 .hs-next { right: 14px; }
 .hs-next .icon { transform: rotate(-90deg); }  /* шеврон вниз -> вправо */
 
-/* fullscreen-кнопка слайдера: нижний правый угол */
+/* fullscreen-кнопка слайдера: нижний правый угол, квадратная */
 .hs-fs {
   top: auto;
   bottom: 14px;
   right: 14px;
   transform: none;
+  border-radius: 12px;
+  padding: 0;
 }
+.hs-fs .icon { width: 20px; height: 20px; }
 
 .hs-dots {
   position: absolute;
